@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
-import { useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { SpringButton, SpringOverlay } from './MotionPrimitives';
 import {
   generateRandomFamily,
@@ -444,7 +445,7 @@ export const LifeSimulator: React.FC<LifeSimulatorProps> = ({
   onNavigateToDIY: _onNavigateToDIY,
   theme = 'dark'
 }) => {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const isLight = theme === 'light';
 
   // Gameplay View Modes:
@@ -1278,10 +1279,11 @@ ${logEntries
           <div className={`relative overflow-hidden min-h-[7rem] sm:min-h-[8rem] px-3 py-4 rounded-xl border flex items-center justify-center ${
             isLight ? "bg-stone-50 border-stone-200" : "bg-[#0A0B0E] border-white/[0.08]"
           }`}>
-            <div
-              className={`text-center transition-all duration-150 ${
-                isSpinning ? "scale-95 opacity-80" : "scale-100 opacity-100"
-              }`}
+            <motion.div
+              className="text-center"
+              initial={false}
+              animate={{ scale: reduceMotion ? 1 : isSpinning ? 0.95 : 1, opacity: isSpinning ? 0.8 : 1 }}
+              transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 30 }}
             >
               <div className="text-2xl sm:text-3xl mb-1">{currentSlide.icon}</div>
               <div className={`text-lg sm:text-xl font-bold tracking-wide font-narrative-serif ${
@@ -1292,7 +1294,7 @@ ${logEntries
               <div className="text-xs sm:text-sm text-[#D4A359]/90 mt-1 font-narrative-serif">
                 {currentSlide.landscape}
               </div>
-            </div>
+            </motion.div>
           </div>
 
           <div className={`mt-4 pt-3 border-t flex flex-wrap items-center justify-end gap-2.5 font-reading-sans ${
@@ -1409,16 +1411,16 @@ ${logEntries
             <div className={`p-4 rounded-xl border space-y-2 transition-colors ${
               isLight ? "bg-stone-50 border-stone-200 text-stone-800" : "bg-[#161822] border-white/[0.06]"
             }`}>
-              <div className={`font-semibold flex items-center justify-between font-reading-sans ${
+              <div className={`font-semibold flex flex-wrap items-center justify-between gap-x-3 gap-y-2 font-reading-sans ${
                 isLight ? "text-teal-800" : "text-teal-300"
               }`}>
-                <div className="flex items-center gap-2.5">
+                <div className="flex shrink-0 items-center gap-2.5">
                   <div className="w-6 h-6 rounded-lg bg-teal-500/15 border border-teal-500/30 flex items-center justify-center shrink-0">
                     <Home className="w-3.5 h-3.5 text-teal-600" />
                   </div>
                   <span>居住环境与家庭储备</span>
                 </div>
-                <span className={`text-xs font-mono-num font-semibold ${
+                <span className={`ml-auto whitespace-nowrap text-xs font-mono-num font-semibold ${
                   isLight ? "text-teal-800" : "text-teal-300"
                 }`}>
                   底蓄 ¥{charData.family.initialFamilySavings.toLocaleString()}
@@ -1734,7 +1736,7 @@ ${logEntries
           {/* Ending Codex Trigger */}
           <SpringButton
             onClick={() => setShowCodexModal(true)}
-            className={`px-2 sm:px-2.5 py-1 rounded-lg border text-xs font-medium flex items-center gap-1 transition-colors ${
+            className={`h-8 min-w-8 px-2 sm:px-2.5 py-1 rounded-lg border text-xs font-medium flex items-center justify-center gap-1 transition-colors ${
               isLight
                 ? "bg-stone-100/80 hover:bg-stone-200 border-stone-300 text-stone-700"
                 : "bg-white/[0.05] hover:bg-white/[0.1] border-white/[0.08] text-stone-300"
@@ -1749,7 +1751,7 @@ ${logEntries
           {/* Font Size Toggle */}
           <SpringButton
             onClick={() => handleSetFontSize(readerFontSize === 'normal' ? 'large' : readerFontSize === 'large' ? 'huge' : 'normal')}
-            className={`p-1.5 sm:px-2 sm:py-1 rounded-lg border text-xs font-medium flex items-center gap-1 transition-colors ${
+            className={`h-8 min-w-8 p-1.5 sm:px-2 sm:py-1 rounded-lg border text-xs font-medium flex items-center justify-center gap-1 transition-colors ${
               isLight
                 ? "bg-stone-100/80 hover:bg-stone-200 border-stone-300 text-stone-700"
                 : "bg-white/[0.05] hover:bg-white/[0.1] border-white/[0.08] text-stone-300"
@@ -1763,7 +1765,7 @@ ${logEntries
           {/* Restart */}
           <SpringButton
             onClick={() => handleRestart()}
-            className={`p-1.5 sm:px-2 sm:py-1 rounded-lg border text-xs font-medium flex items-center gap-1 transition-colors ${
+            className={`h-8 min-w-8 p-1.5 sm:px-2 sm:py-1 rounded-lg border text-xs font-medium flex items-center justify-center gap-1 transition-colors ${
               isLight
                 ? "bg-stone-100/80 hover:bg-rose-50 border-stone-300 text-stone-700 hover:text-rose-700 hover:border-rose-300"
                 : "bg-white/[0.05] hover:bg-rose-950/30 border-white/[0.08] text-stone-300 hover:text-rose-400 hover:border-rose-800/40"
@@ -2362,6 +2364,7 @@ ${logEntries
                     const p = getChoicePresentation(choice);
                     return (
                       <SpringButton
+                        pressScale={0.99}
                         key={cIdx}
                         onClick={() => handleSelectChoice(choice)}
                         className={`w-full p-3.5 sm:p-4 rounded-xl border text-left transition-colors  group shadow-sm flex items-start justify-between cursor-pointer ${
@@ -2747,6 +2750,7 @@ ${logEntries
               <div className="grid grid-cols-1 gap-3 sm:gap-3.5">
                 {gaokaoCalc.firstStepChoice.options.map((opt, oIdx) => (
                   <SpringButton
+                    pressScale={0.99}
                     key={oIdx}
                     onClick={() => handleConfirmGaokaoStep(opt)}
                     className={`p-4 sm:p-5 rounded-xl border text-left transition-colors  group shadow-sm flex items-start justify-between ${

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { AnimatedDisclosure, SpringButton } from './MotionPrimitives';
+import { AnimatedDisclosure, SpringButton, SpringChevron } from './MotionPrimitives';
 import {
   Calculator,
   ShieldCheck,
@@ -9,7 +9,6 @@ import {
   Clock,
   Award,
   Check,
-  ChevronDown,
   Download,
   Flame,
   HelpCircle
@@ -345,7 +344,7 @@ export const EscapeGuide: React.FC<EscapeGuideProps> = ({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-6 sm:py-10 space-y-8 animate-year-enter font-sans">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8 animate-year-enter font-sans">
       {/* =================================================================== */}
       {/* 1. TOP HEADER & PROMISE                                             */}
       {/* =================================================================== */}
@@ -366,8 +365,10 @@ export const EscapeGuide: React.FC<EscapeGuideProps> = ({
             return (
               <SpringButton
                 key={c.id}
+                pressScale={0.98}
+                aria-pressed={isSelected}
                 onClick={() => setSelectedCountryId(c.id)}
-                className={`p-3 rounded-2xl border text-left transition-colors  cursor-pointer flex flex-col justify-between ${
+                className={`min-w-0 p-3 rounded-2xl border text-left transition-colors cursor-pointer flex flex-col justify-between ${
                   isSelected
                     ? isLight
                       ? 'bg-amber-50/90 border-amber-500 text-stone-900 shadow-md ring-2 ring-amber-400/20'
@@ -391,7 +392,7 @@ export const EscapeGuide: React.FC<EscapeGuideProps> = ({
                     {c.overallFriendliness}
                   </span>
                 </div>
-                <div>
+                <div className="w-full min-w-0">
                   <div className="text-sm font-bold font-sans leading-tight">
                     {c.name}
                   </div>
@@ -489,6 +490,7 @@ export const EscapeGuide: React.FC<EscapeGuideProps> = ({
           }`}
         >
           <SpringButton
+            pressScale={0.995}
             id="guide-question-0"
             aria-expanded={activeFaqIndex === 0}
             aria-controls="guide-panel-0"
@@ -502,11 +504,7 @@ export const EscapeGuide: React.FC<EscapeGuideProps> = ({
                 </h3>
               </div>
             </div>
-            <ChevronDown
-              className={`w-5 h-5 shrink-0 ml-3 text-stone-400 transition-transform ${
-                activeFaqIndex === 0 ? 'rotate-180 text-amber-400' : ''
-              }`}
-            />
+            <SpringChevron open={activeFaqIndex === 0} />
           </SpringButton>
 
           <AnimatedDisclosure open={activeFaqIndex === 0} id="guide-panel-0" labelledBy="guide-question-0">
@@ -582,6 +580,7 @@ export const EscapeGuide: React.FC<EscapeGuideProps> = ({
           }`}
         >
           <SpringButton
+            pressScale={0.995}
             id="guide-question-1"
             aria-expanded={activeFaqIndex === 1}
             aria-controls="guide-panel-1"
@@ -595,11 +594,7 @@ export const EscapeGuide: React.FC<EscapeGuideProps> = ({
                 </h3>
               </div>
             </div>
-            <ChevronDown
-              className={`w-5 h-5 shrink-0 ml-3 text-stone-400 transition-transform ${
-                activeFaqIndex === 1 ? 'rotate-180 text-amber-400' : ''
-              }`}
-            />
+            <SpringChevron open={activeFaqIndex === 1} />
           </SpringButton>
 
           <AnimatedDisclosure open={activeFaqIndex === 1} id="guide-panel-1" labelledBy="guide-question-1">
@@ -790,6 +785,7 @@ export const EscapeGuide: React.FC<EscapeGuideProps> = ({
           }`}
         >
           <SpringButton
+            pressScale={0.995}
             id="guide-question-2"
             aria-expanded={activeFaqIndex === 2}
             aria-controls="guide-panel-2"
@@ -803,11 +799,7 @@ export const EscapeGuide: React.FC<EscapeGuideProps> = ({
                 </h3>
               </div>
             </div>
-            <ChevronDown
-              className={`w-5 h-5 shrink-0 ml-3 text-stone-400 transition-transform ${
-                activeFaqIndex === 2 ? 'rotate-180 text-amber-400' : ''
-              }`}
-            />
+            <SpringChevron open={activeFaqIndex === 2} />
           </SpringButton>
 
           <AnimatedDisclosure open={activeFaqIndex === 2} id="guide-panel-2" labelledBy="guide-question-2">
@@ -988,6 +980,7 @@ export const EscapeGuide: React.FC<EscapeGuideProps> = ({
           }`}
         >
           <SpringButton
+            pressScale={0.995}
             id="guide-question-3"
             aria-expanded={activeFaqIndex === 3}
             aria-controls="guide-panel-3"
@@ -1001,11 +994,7 @@ export const EscapeGuide: React.FC<EscapeGuideProps> = ({
                 </h3>
               </div>
             </div>
-            <ChevronDown
-              className={`w-5 h-5 shrink-0 ml-3 text-stone-400 transition-transform ${
-                activeFaqIndex === 3 ? 'rotate-180 text-amber-400' : ''
-              }`}
-            />
+            <SpringChevron open={activeFaqIndex === 3} />
           </SpringButton>
 
           <AnimatedDisclosure open={activeFaqIndex === 3} id="guide-panel-3" labelledBy="guide-question-3">
@@ -1154,6 +1143,7 @@ export const EscapeGuide: React.FC<EscapeGuideProps> = ({
           }`}
         >
           <SpringButton
+            pressScale={0.995}
             id="guide-question-4"
             aria-expanded={activeFaqIndex === 4}
             aria-controls="guide-panel-4"
@@ -1167,16 +1157,12 @@ export const EscapeGuide: React.FC<EscapeGuideProps> = ({
                 </h3>
               </div>
             </div>
-            <ChevronDown
-              className={`w-5 h-5 shrink-0 ml-3 text-stone-400 transition-transform ${
-                activeFaqIndex === 4 ? 'rotate-180 text-amber-400' : ''
-              }`}
-            />
+            <SpringChevron open={activeFaqIndex === 4} />
           </SpringButton>
 
           <AnimatedDisclosure open={activeFaqIndex === 4} id="guide-panel-4" labelledBy="guide-question-4">
             <div className="p-4 sm:p-6 pt-0 border-t border-amber-500/10 space-y-5 text-xs sm:text-sm font-reading-sans">
-              <div className="pt-4 flex items-center justify-between">
+              <div className="pt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
                 <span className="font-bold text-stone-300">
                   清单进度：
                   <span className="text-amber-400 font-mono-num ml-1">
@@ -1201,9 +1187,9 @@ export const EscapeGuide: React.FC<EscapeGuideProps> = ({
                       isLight ? 'bg-stone-50 border-stone-200' : 'bg-[#151722] border-white/[0.06]'
                     }`}
                   >
-                    <div className="flex items-center justify-between border-b pb-2 border-white/[0.06]">
-                      <div className="flex items-center gap-2">
-                        <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 font-mono-num font-bold text-xs flex items-center justify-center">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b pb-2 border-white/[0.06]">
+                      <div className="flex min-w-0 items-start gap-2">
+                        <span className="w-5 h-5 shrink-0 rounded-full bg-amber-500/20 text-amber-400 font-mono-num font-bold text-xs flex items-center justify-center">
                           {sIdx + 1}
                         </span>
                         <span className="font-bold font-sans text-stone-200 text-sm">
@@ -1251,7 +1237,7 @@ export const EscapeGuide: React.FC<EscapeGuideProps> = ({
                                 >
                                   {task.title}
                                 </span>
-                                <div className="flex items-center gap-1.5 text-[10px] font-mono-num text-stone-400 shrink-0">
+                                <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-[10px] font-mono-num text-stone-400">
                                   <span>周期: {task.duration}</span>
                                   <span>|</span>
                                   <span className="text-amber-400">成本: {task.costEst}</span>

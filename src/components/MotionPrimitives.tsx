@@ -1,19 +1,39 @@
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useIsPresent } from 'motion/react';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import type { HTMLMotionProps } from 'motion/react';
+import { ChevronDown } from 'lucide-react';
 
 const controlSpring = { type: 'spring', stiffness: 520, damping: 32, mass: 0.8 } as const;
 const surfaceSpring = { type: 'spring', stiffness: 420, damping: 36, mass: 1 } as const;
 
-export function SpringButton(props: HTMLMotionProps<'button'>) {
-  const reduceMotion = useReducedMotion();
-  return <motion.button {...props} whileTap={reduceMotion ? undefined : { scale: 0.97 }} transition={controlSpring} />;
+export function SpringButton({ pressScale = 0.97, ...props }: HTMLMotionProps<'button'> & { pressScale?: number }) {
+  const reduceMotion = usePrefersReducedMotion();
+  return <motion.button {...props} whileTap={reduceMotion || props.disabled ? undefined : { scale: pressScale }} transition={controlSpring} />;
+}
+
+export function SpringHighlight({ layoutId, className }: { layoutId: string; className: string }) {
+  const reduceMotion = usePrefersReducedMotion();
+  return <motion.span aria-hidden="true" layoutId={reduceMotion ? undefined : layoutId}
+    className={`pointer-events-none absolute inset-0 rounded-[inherit] ${className}`}
+    transition={controlSpring} />;
+}
+
+export function SpringChevron({ open }: { open: boolean }) {
+  const reduceMotion = usePrefersReducedMotion();
+  return (
+    <motion.span aria-hidden="true" initial={false} animate={{ rotate: open ? 180 : 0 }}
+      transition={reduceMotion ? { duration: 0 } : controlSpring}
+      className={`ml-3 inline-flex h-5 w-5 shrink-0 ${open ? 'text-amber-400' : 'text-stone-400'}`}>
+      <ChevronDown className="h-5 w-5" />
+    </motion.span>
+  );
 }
 
 function DisclosureBody({ id, children, labelledBy }: { id: string; children: ReactNode; labelledBy: string }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const isPresent = useIsPresent();
   return (
     <motion.div
@@ -47,7 +67,7 @@ interface SpringOverlayProps {
 }
 
 function OverlaySurface({ children, label, className, drawer, onClose }: Omit<SpringOverlayProps, 'open'>) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const isPresent = useIsPresent();
   const panel = useRef<HTMLElement>(null);
   const close = useRef(onClose);

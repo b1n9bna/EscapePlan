@@ -1,4 +1,4 @@
-import { SpringButton } from './MotionPrimitives';
+import { SpringButton, SpringHighlight } from './MotionPrimitives';
 import { Sun, Moon } from 'lucide-react';
 
 interface HeaderProps {
@@ -28,13 +28,14 @@ export function Header({ activeTab, setActiveTab, theme = 'dark', onToggleTheme 
               key={id}
               onClick={() => setActiveTab(id)}
               aria-current={activeTab === id ? 'page' : undefined}
-              className={`flex h-10 items-center justify-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors ${
+              className={`relative isolate flex h-10 items-center justify-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors ${
                 activeTab === id
-                  ? isLight ? 'bg-stone-200 text-stone-950' : 'bg-slate-800 text-slate-100'
+                  ? isLight ? 'text-stone-950' : 'text-slate-100'
                   : isLight ? 'text-stone-500 hover:text-stone-900 hover:bg-stone-100' : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/50'
               }`}
             >
-              <span>{label}</span>
+              {activeTab === id && <SpringHighlight layoutId="header-active-tab" className={isLight ? 'bg-stone-200' : 'bg-slate-800'} />}
+              <span className="relative">{label}</span>
             </SpringButton>
           ))}
         </nav>
